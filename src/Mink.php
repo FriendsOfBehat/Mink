@@ -102,7 +102,7 @@ class Mink
     /**
      * Returns registered session by it's name or default one.
      *
-     * @param string $name session name
+     * @param string|null $name session name
      *
      * @return Session
      *
@@ -184,7 +184,7 @@ class Mink
     /**
      * Returns the named or default session without starting it.
      *
-     * @param string $name session name
+     * @param string|null $name session name
      *
      * @return Session
      *
@@ -192,11 +192,13 @@ class Mink
      */
     protected function locateSession($name = null)
     {
-        $name = strtolower($name) ?: $this->defaultSessionName;
+        $name = $name ?? $this->defaultSessionName;
 
         if (null === $name) {
             throw new \InvalidArgumentException('Specify session name to get');
         }
+
+        $name = strtolower($name);
 
         if (!isset($this->sessions[$name])) {
             throw new \InvalidArgumentException(sprintf('Session "%s" is not registered.', $name));
